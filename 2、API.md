@@ -1,17 +1,18 @@
 ## 前言：核心概括
 
-* loadRootX()系列方法，操作的对象是 孩子Fragment，为避免被强杀重启后重复load，建议在findChildFragment(ChildFragment.class)==null情况下才load
+* loadRootX() 系列方法，操作的对象是 孩子 Fragment，为避免被强杀重启后重复 load，建议在
+ findChildFragment(ChildFragment.class) == null 情况下才 load
 
-* startX()，popX()，find/getX()系列方法，操作的对象是 兄弟Fragment
+* startX()，popX()，find/getX() 系列方法，操作的对象是 兄弟 Fragment
 
-* popChildX()，find/getChildX()系列方法，操作的对象是 孩子Fragment
+* popChildX()，find/getChildX() 系列方法，操作的对象是 孩子 Fragment
 
 > 通过上面3个概念配合详细的 API 以及栈视图，就可以轻松开发出单 Activity ＋ 多 Fragment 结构的 App。
 
 ### Application 初始化 API
 
 ```kotlin
-    class App : Application() {
+class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
@@ -20,14 +21,12 @@
                 // 设置 栈视图 模式为 （默认）悬浮球模式   SHAKE: 摇一摇唤出  NONE：隐藏， 仅在Debug环境生效
                 .stackViewMode(Fragmentation.BUBBLE)
                 .debug(true) // 实际场景建议.debug(BuildConfig.DEBUG)
-                /*
-                 * 可以获取到{@link me.yokeyword.fragmentation.exception.AfterSaveStateTransactionWarning}
+                /**
+                 * 可以获取到 [me.yokeyword.fragmentation.exception.AfterSaveStateTransactionWarning]
                  * 在遇到After onSaveInstanceState时，不会抛出异常，会回调到下面的ExceptionHandler
                  */
                 .handleException(object : ExceptionHandler {
                     override fun onException(e: Exception) {
-                        // 以Bugtags为例子: 把捕获到的 Exception 传到 Bugtags 后台。
-                        // Bugtags.sendException(e);
                     }
                 })
                 .install()
@@ -49,15 +48,17 @@ fun setDefaultFragmentBackground(@DrawableRes backgroundRes: Int)
 ```kotlin
 // 查看栈视图 Dialog
 SupportHelper.showFragmentStackHierarchyView(support: ISupportActivity)
+
 // 打印查看栈视图 Log
-SupportHelper.logFragmentStackHierarchy(support: ISupportActivity, TAG: String)
+SupportHelper.logFragmentStackHierarchy(support: ISupportActivity, tag: String)
+
 // 根据 class/tag 寻找 Fragment
 SupportHelper.findFragment(fragmentManager: FragmentManager, fragmentTag: String)
 ```
 
 ## API 一览(除了特别标注的 API，对于其他 API，SupportActivity 和 SupportFragment 都具有)
 
-#### 1、装载根Fragment，一般在findChildFragment(ChildFragment.class) == null 时 load
+#### 1、装载根Fragment，一般在 findChildFragment(ChildFragment.class) == null 时 load
 
 ```kotlin
 // 装载根 Fragment, 即 Activity 内的第一个 Fragment 或 Fragment 内的第一个子 Fragment
