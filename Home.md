@@ -10,6 +10,7 @@
 
 # 项目结构
 
-* fragmentation-androidx 为了方便大家使用，实现了Activity 和 Fragment，可以 extends SupportActivity 和SupportFragment
+* fragmentation-androidx 为了方便大家使用，实现了Activity 和 Fragment，可以 extends SupportActivity 和
+ SupportFragment
 * fragmentation-core-androidx 核心库，启动、事务、动画、启动模式等等一切核心实现，都是在这里
 * fragmentation-swipeback-androidx 支持界面滑动退出
